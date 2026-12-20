@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Our Puzzle</title>
+<title>Our First Month</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Caveat+Brush&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#26265a;--paper:#f3f0ff;--gold:#ffd86b}
@@ -109,29 +109,30 @@ body{background:radial-gradient(circle at 88% 6%,rgba(255,240,190,.3) 0,rgba(255
 
 <script>
 /* ====== EDIT HERE ====== */
-const HER = "Her", HIM = "Him";                    // names shown on the title and the sealed letter
-const TITLE = "Happy Anniversary";
-const SINCE = "";                                  // optional, e.g. "2024-03-14" shows "Together for X days"
+const HER = "Me", HIM = "You";                    // names shown on the title and the sealed letter
+const TITLE = "Happy 1st Monthsary";
+const BIG1 = "1st", BIG2 = "Monthsary";            // big words on the final picture
+const SINCE = "2026-11-20";                                  // optional, e.g. "2026-11-20" shows "Together for X days"
 const REPLY_URL = "";                              // optional, e.g. "https://wa.me/628123456789" adds a "Write back" button
 const MUSIC = "music.mp3";                         // put this file next to index.html
 const NOTES = [   // exactly 7, given to the glowing pieces at random. Replace with your own words.
-  {tag:"Memory",  text:"The first time I saw you, I already knew you would matter."},
-  {tag:"Thank you", text:"Thank you for staying on the days I was hard to love."},
-  {tag:"Little things", text:"Our small moments are my favorite part of every day."},
+  {tag:"Memory",  text:"The day we became us is already my favorite memory."},
+  {tag:"Thank you", text:"Thank you for making this first month feel so easy and so warm."},
+  {tag:"Little things", text:"Our small moments this month are my favorite part of every day."},
   {tag:"Confession", text:"I still get excited when your name lights up my phone."},
   {tag:"Love coupon", text:"This coupon is good for one long hug, no questions asked."},
-  {tag:"Proud of you", text:"I am proud of who you are and who you are becoming."},
-  {tag:"Promise", text:"I promise to keep choosing you, on easy days and hard ones."}
+  {tag:"Proud of you", text:"I am proud of you, and I'm only just getting to know all the reasons why."},
+  {tag:"Promise", text:"I promise to keep choosing you, one month at a time."}
 ];
 const MILESTONES = ["A quarter done. Keep going, love.","Halfway there. Something is waiting inside.","Almost there. The last pieces hold the best part."];
 const LETTER_TO = "My love,";
 const LETTER_FROM = "Yours, always";
 const LETTER = [   // the long letter shown at the end. Edit every line. h = small heading, p = paragraph
-  {h:"Happy anniversary", p:"Another year with you, and I still can't believe how lucky I am. I wanted to give you something more than a message, so I hid my words inside a puzzle, because that is what we are: two different pieces that somehow fit."},
-  {h:"Thank you", p:"Thank you for every time you listened when I couldn't explain myself. Thank you for your patience, your laughter, and the way you make a bad day softer. Thank you for believing in me before I believed in myself."},
-  {h:"I'm sorry", p:"I'm sorry for the times I was careless with your feelings, for the words I said too fast, and for the moments I wasn't there when you needed me. You deserve someone who tries, and I am trying every day to be better for you."},
-  {h:"My wishes for us", p:"I wish for us to keep growing together, to travel to the places we keep promising ourselves, and to laugh at the same silly jokes when we are old. I wish for you to be healthy, happy, and gentle with yourself. I wish for a home where we both feel safe."},
-  {h:"One more thing", p:"No matter how the pieces move or how hard some days feel, I will keep looking for my place next to you. I love you, more than this letter can hold."}
+  {h:"Happy 1st monthsary", p:"One month with you, and it already feels like so much more. I wanted to give you something more than a message, so I hid my words inside a puzzle, because that is what we are: two different pieces that somehow fit."},
+  {h:"Thank you", p:"Thank you for every time you listened, for your patience, your laughter, and the way you make a bad day softer. Thank you for choosing me, and for making the beginning of us feel so sweet."},
+  {h:"I'm sorry", p:"I'm sorry in advance for the times I'll be clumsy with your feelings or say something too fast. We are still learning each other, and I am trying every day to be better for you."},
+  {h:"My wishes for us", p:"I wish for this to be only the first of many months. I wish for us to keep growing together, to visit the places we keep promising ourselves, and to laugh at the same silly jokes. I wish for you to be healthy, happy, and gentle with yourself."},
+  {h:"One more thing", p:"No matter how the pieces move or how hard some days feel, I will keep looking for my place next to you. Thank you for this first month. I love you, more than this letter can hold."}
 ];
 /* ======================= */
 
@@ -209,8 +210,8 @@ function buildFull(){
   g.fillStyle='#fff6d6';g.beginPath();g.arc(mx,my,R,0,7);g.fill();g.fillStyle='rgba(230,215,160,.45)';
   [[-.3,-.2,.18],[.25,.15,.22],[-.1,.35,.12]].forEach(c=>{g.beginPath();g.arc(mx+c[0]*R,my+c[1]*R,c[2]*R,0,7);g.fill()});
   g.textAlign='center';g.textBaseline='middle';g.shadowColor='#8fa2ff';g.shadowBlur=18;g.fillStyle='#fff';
-  g.font=`400 ${Math.round(BW*.17)}px 'Caveat Brush',cursive`;g.fillText('Happy',BW/2,BH*.5);
-  g.font=`400 ${Math.round(BW*.15)}px 'Caveat Brush',cursive`;g.fillText('Anniversary',BW/2,BH*.5+BW*.17);
+  g.font=`400 ${Math.round(BW*.2)}px 'Caveat Brush',cursive`;g.fillText(BIG1,BW/2,BH*.5);
+  g.font=`400 ${Math.round(BW*.17)}px 'Caveat Brush',cursive`;g.fillText(BIG2,BW/2,BH*.5+BW*.19);
   g.shadowBlur=10;g.fillStyle='#ffe27a';g.font=`400 ${Math.round(BW*.1)}px 'Caveat Brush',cursive`;g.fillText(HER+' & '+HIM,BW/2,BH*.77);
   const cx=BW/2,cy=BH*.89,h=BW*.06;g.shadowColor='#ff7aa8';g.shadowBlur=20;g.fillStyle='#ff6b9a';g.beginPath();
   g.moveTo(cx,cy+h);g.bezierCurveTo(cx-h*2.2,cy-h*.2,cx-h*.9,cy-h*1.7,cx,cy-h*.5);g.bezierCurveTo(cx+h*.9,cy-h*1.7,cx+h*2.2,cy-h*.2,cx,cy+h);g.fill();g.shadowBlur=0;
